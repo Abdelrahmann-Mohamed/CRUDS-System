@@ -1,0 +1,198 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <link rel="icon" type="image/png" href="image/favicon.png" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Cairo:wght@300;400;600;700;900&family=Tajawal:wght@300;400;500;700&display=swap"
+      rel="stylesheet"
+    />
+    <link
+      rel="stylesheet"
+      href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css"
+    />
+    <link
+      href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/css/bootstrap.min.css"
+      rel="stylesheet"
+      integrity="sha384-sRIl4kxILFvY47J16cr9ZwB07vP4J8+LH7qKQnuqkuIAvNWLzeN8tE5YBujZqJLB"
+      crossorigin="anonymous"
+    />
+    <link rel="stylesheet" href="style.css" />
+    <title>CRUDS System</title>
+  </head>
+  <body>
+    <!-- Background decoration -->
+    <div class="bg-grid"></div>
+    <div class="bg-glow bg-glow-1"></div>
+    <div class="bg-glow bg-glow-2"></div>
+
+    <div class="crud">
+      <!-- Header -->
+      <div class="head">
+        <div class="head-icon">
+          <i class="fa-solid fa-boxes-stacked"></i>
+        </div>
+        <h2>Product Manager</h2>
+        <p>Manage your inventory with ease</p>
+      </div>
+
+      <!-- Form Section -->
+      <div class="section-card inputs">
+        <div class="section-label">
+          <span class="label-dot"></span>
+          <span>Add / Edit Product</span>
+        </div>
+
+        <div class="form-group">
+          <label class="field-label" for="title">Product Title</label>
+          <div class="input-wrapper">
+            <i class="fa-solid fa-tag input-icon"></i>
+            <input type="text" placeholder="Enter product title" id="title" />
+          </div>
+        </div>
+
+        <div class="price">
+          <div class="price-field">
+            <label class="field-label" for="price">Price</label>
+            <div class="input-wrapper">
+              <i class="fa-solid fa-dollar-sign input-icon"></i>
+              <input
+                type="number"
+                onkeyup="getTotal()"
+                min="0"
+                placeholder="0.00"
+                id="price"
+              />
+            </div>
+          </div>
+          <div class="price-field">
+            <label class="field-label" for="ads">Ads</label>
+            <div class="input-wrapper">
+              <i class="fa-solid fa-bullhorn input-icon"></i>
+              <input
+                type="number"
+                onkeyup="getTotal()"
+                min="0"
+                placeholder="0.00"
+                id="ads"
+              />
+            </div>
+          </div>
+          <div class="price-field">
+            <label class="field-label" for="taxes">Taxes</label>
+            <div class="input-wrapper">
+              <i class="fa-solid fa-file-invoice-dollar input-icon"></i>
+              <input
+                type="number"
+                onkeyup="getTotal()"
+                min="0"
+                placeholder="0.00"
+                id="taxes"
+              />
+            </div>
+          </div>
+          <div class="price-field">
+            <label class="field-label" for="discount">Discount</label>
+            <div class="input-wrapper">
+              <i class="fa-solid fa-percent input-icon"></i>
+              <input
+                type="number"
+                onkeyup="getTotal()"
+                min="0"
+                placeholder="0.00"
+                id="discount"
+              />
+            </div>
+          </div>
+          <small id="total"></small>
+        </div>
+
+        <div class="form-row">
+          <div class="form-group">
+            <label class="field-label" for="count">Count</label>
+            <div class="input-wrapper">
+              <i class="fa-solid fa-layer-group input-icon"></i>
+              <input type="number" placeholder="1" id="count" />
+            </div>
+          </div>
+          <div class="form-group">
+            <label class="field-label" for="Category">Category</label>
+            <div class="input-wrapper">
+              <i class="fa-solid fa-folder input-icon"></i>
+              <input type="text" placeholder="Enter category" id="Category" />
+            </div>
+          </div>
+        </div>
+
+        <button id="submit">
+          <i class="fa-solid fa-plus"></i>
+          Create
+        </button>
+      </div>
+
+      <!-- Table / Output Section -->
+      <div class="section-card outputs">
+        <div class="section-label">
+          <span class="label-dot label-dot--blue"></span>
+          <span>Product Inventory</span>
+        </div>
+
+        <div class="searchBlock">
+          <div class="input-wrapper search-wrapper">
+            <i class="fa-solid fa-magnifying-glass input-icon"></i>
+            <input
+              onkeyup="searchData(this.value)"
+              type="text"
+              id="search"
+              placeholder="Search products..."
+            />
+          </div>
+          <div class="btnSearch">
+            <button onclick="getSearchMood(this.id)" id="searchTitle">
+              <i class="fa-solid fa-tag"></i>
+              By Title
+            </button>
+            <button onclick="getSearchMood(this.id)" id="searchCategory">
+              <i class="fa-solid fa-folder"></i>
+              By Category
+            </button>
+          </div>
+        </div>
+
+        <div id="deleteAll"></div>
+
+        <div class="responsive-table">
+          <table>
+            <thead>
+              <tr>
+                <th>#</th>
+                <th>Title</th>
+                <th>Price</th>
+                <th>Taxes</th>
+                <th>Ads</th>
+                <th>Discount</th>
+                <th>Total</th>
+                <th>Category</th>
+                <th>Edit</th>
+                <th>Del</th>
+              </tr>
+            </thead>
+            <tbody id="tbody"></tbody>
+          </table>
+        </div>
+
+        <div class="table-footer" id="tableFooter"></div>
+      </div>
+    </div>
+    <script src="main.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/sweetalert2@11"></script>
+    <script
+      src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/js/bootstrap.bundle.min.js"
+      integrity="sha384-FKyoEForCGlyvwx9Hj09JcYn3nv7wiPVlz7YYwJrWVcXK/BmnVDxM+D2scQbITxI"
+      crossorigin="anonymous"
+    ></script>
+  </body>
+</html>
